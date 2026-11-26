@@ -12,4 +12,12 @@ describe('Pokedex', () => {
       )
     ).toBeVisible()
   })
+
+  test('user can navigate to the Ivesaur page', async ({ page }) => {
+    await page.goto('')
+
+    await page.getByRole('link').filter({ hasText: 'ivysaur' }).click()
+
+    await expect(page.getByText('chlorophyll')).toBeVisible()
+  })
 })
