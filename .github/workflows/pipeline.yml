@@ -50,8 +50,7 @@ jobs:
           status: Success
 
       - name: Notify Discord about failed build
-        # if: ${{ failure() && github.event_name == 'push' }}
-        if: ${{ failure() && github.event_name == 'pull_request' }}
+        if: ${{ failure() && github.event_name == 'push' }}
         uses: sarisia/actions-status-discord@v1
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
